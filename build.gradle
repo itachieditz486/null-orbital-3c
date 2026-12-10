@@ -1,0 +1,60 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+base.archivesName = project.archives_base_name
+
+loom {
+	mods {
+		"nullorbital" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// NOTE: there is intentionally NO compile dependency on VexBot.
+	// The addon talks to VexBot through a reflective bridge (see VexBotBridge.java),
+	// so the project builds without the VexBot JAR and the JAR is never bundled.
+	//
+	// OPTIONAL, dev runtime only: drop vexbot-3_1_15mc1_21_11.jar into ./libs to have
+	// `./gradlew runServer` / `runClient` start with VexBot present.
+	if (file('libs').isDirectory()) {
+		file('libs').listFiles({ f -> f.name.endsWith('.jar') } as FileFilter)?.each {
+			modLocalRuntime files(it)
+		}
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	def projectName = project.base.archivesName.get()
+	inputs.property "projectName", projectName
+	from("LICENSE") {
+		rename { "${it}_${projectName}" }
+	}
+}

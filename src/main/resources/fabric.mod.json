@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "nullorbital",
+	"version": "${version}",
+	"name": "Null Orbital",
+	"description": "VexBot addon: a single-use orbital rod that opens a Null Portal where you aim and triggers VexBot's own Null Portal spawn system.",
+	"authors": ["Null Orbital Authors"],
+	"license": "MIT",
+	"icon": "assets/nullorbital/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.ravex.nullorbital.NullOrbitalMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"vexbot": ">=3.1.15 <3.2.0"
+	}
+}

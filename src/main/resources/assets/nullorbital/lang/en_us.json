@@ -1,0 +1,5 @@
+{
+	"item.nullorbital.null_rod": "Null Orbital",
+	"itemTooltip.nullorbital.null_rod": "Single-use orbital device",
+	"itemTooltip.nullorbital.null_rod.use": "Aim and use: opens a VexBot Null Portal"
+}
